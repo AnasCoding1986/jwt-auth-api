@@ -1,6 +1,6 @@
 # JWT Auth API
 
-[![Tests](https://github.com/AnasCoding1986/Git_Backend/actions/workflows/test.yml/badge.svg)](https://github.com/AnasCoding1986/Git_Backend/actions/workflows/test.yml)
+[![Tests](https://github.com/AnasCoding1986/jwt-auth-api/actions/workflows/test.yml/badge.svg)](https://github.com/AnasCoding1986/jwt-auth-api/actions/workflows/test.yml)
 
 A small sign-in backend you can read in ten minutes: register, log in, and read your own profile. Node.js, Express 5, MongoDB.
 
