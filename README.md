@@ -1,44 +1,37 @@
-# MERN JWT Authentication Showcase - Backend
+# JWT Auth API
 
-A clean, production-ready JWT Authentication system built with Node.js, Express, and MongoDB.
+[![Tests](https://github.com/AnasCoding1986/Git_Backend/actions/workflows/test.yml/badge.svg)](https://github.com/AnasCoding1986/Git_Backend/actions/workflows/test.yml)
 
-## Features
-- JWT Authentication (Register, Login, Profile)
-- Password Hashing with bcryptjs
-- Protected Routes Middleware
-- Centralized Error Handling
-- Scalable Folder Structure
-- Environment Variable Configuration
+A small sign-in backend you can read in ten minutes: register, log in, and read your own profile. Node.js, Express 5, MongoDB.
 
-## Tech Stack
-- **Node.js** & **Express.js**
-- **MongoDB** & **Mongoose**
-- **jsonwebtoken** for token handling
-- **bcryptjs** for security
+**[Live API](https://git-backend-swart.vercel.app)**
 
-## Installation
+## Where to look
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+| File | What it does |
+|---|---|
+| [`src/models/User.js`](src/models/User.js) | Hashes the password with bcrypt before saving, and leaves it out of queries by default |
+| [`src/controllers/authController.js`](src/controllers/authController.js) | Register, login and profile. Accepts only plain strings, so a query object cannot reach the database |
+| [`src/middleware/authMiddleware.js`](src/middleware/authMiddleware.js) | Checks the token and loads the user |
+| [`src/middleware/errorMiddleware.js`](src/middleware/errorMiddleware.js) | One place for errors, with no stack traces in production |
 
-2. Setup environment variables:
-   Create a `.env` file in the root directory and add:
-   ```env
-   PORT=5000
-   MONGO_URI=your_mongodb_uri
-   JWT_SECRET=your_jwt_secret
-   NODE_ENV=development
-   ```
+## API
 
-3. Run the application:
-   - Development mode: `npm run dev`
-   - Production mode: `npm start`
+| Method | Path | Body or header | Returns |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | `name`, `email`, `password` | The user and a token |
+| `POST` | `/api/auth/login` | `email`, `password` | The user and a token |
+| `GET` | `/api/auth/me` | `Authorization: Bearer <token>` | Your profile |
 
-## API Endpoints
+## Run it
 
-### Auth
-- `POST /api/auth/register` - Register a new user
-- `POST /api/auth/login` - Authenticate user & get token
-- `GET /api/auth/me` - Get current user profile (Protected)
+```bash
+npm install
+npm test               # no database needed
+cp .env.example .env   # then add your MongoDB address and a secret
+npm run dev
+```
+
+## Before using it for real
+
+This is a learning project. A real product would also need limits on login attempts, shorter tokens with a refresh step, and email confirmation.

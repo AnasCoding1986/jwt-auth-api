@@ -1,14 +1,17 @@
 const User = require('../models/User');
 const generateToken = require('../utils/generateToken');
 
+// Objects such as { "$gt": "" } would otherwise reach the database query as operators.
+const allStrings = (...values) => values.every((v) => typeof v === 'string' && v);
+
 // @desc    Register new user
 // @route   POST /api/auth/register
 // @access  Public
 const registerUser = async (req, res, next) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password } = req.body || {};
 
-    if (!name || !email || !password) {
+    if (!allStrings(name, email, password)) {
       res.status(400);
       throw new Error('Please add all fields');
     }
@@ -49,7 +52,12 @@ const registerUser = async (req, res, next) => {
 // @access  Public
 const loginUser = async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
+
+    if (!allStrings(email, password)) {
+      res.status(400);
+      throw new Error('Please add an email and a password');
+    }
 
     // Check for user email
     const user = await User.findOne({ email }).select('+password');
